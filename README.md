@@ -33,5 +33,10 @@ src/
 | --------------- | ------------------------ |
 | `npm run dev`   | Start development server |
 | `npm run build` | Production build         |
-| `npm run start` | Start production server  |
 | `npm run lint`  | Run ESLint               |
+
+`npm run build` writes the finished site as plain files to `out/`. To preview it locally, run `npx serve out`.
+
+## Hosting
+
+The site is hosted on GitHub Pages. Every change to `main` is built and published automatically by `.github/workflows/deploy.yml`.
