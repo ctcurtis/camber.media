@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f2eb;
+  --hero-background: #f2efe6;
+  --foreground: #14140f;
+  --muted: #57564e;
+  --muted-soft: #8a887d;
+  --surface: #ece7dc;
+  --surface-2: #e3ddcf;
+  --accent: #6f7a54;
+  --accent-dark: #565f40;
+  --accent-soft: #8a936f;
+  --border: rgba(20, 20, 15, 0.12);
+  --dark: #16160f;
+  --dark-2: #1f1f16;
+  --rule: rgba(20, 20, 15, 0.2);
+  --hairline: rgba(20, 20, 15, 0.08);
+  --gradient-brand: linear-gradient(115deg, var(--accent) 0%, var(--accent-dark) 100%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-soft: var(--accent-soft);
+  --color-border: var(--border);
+  --color-dark: var(--dark);
+  --color-dark-2: var(--dark-2);
+  --color-rule: var(--rule);
+  --color-hairline: var(--hairline);
+  --font-sans: var(--font-inter);
+  --font-brand: var(--font-display);
+  --font-heading: var(--font-heading-face);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--foreground);
+}
+
+.font-body {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+/* Brand gradient text (olive family) */
+.text-gradient {
+  background-image: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Solid header surface — matches hero, fully opaque over canvas */
+.header-solid {
+  background-color: var(--hero-background);
+  background-image: none;
+}
+
+/* Frosted glass surface */
+.glass {
+  background: color-mix(in srgb, var(--background) 62%, transparent);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+
+/* Subtle dotted grid backdrop */
+.bg-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(20, 20, 15, 0.07) 1px,
+    transparent 0
+  );
+  background-size: 26px 26px;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.route-transition {
+  animation: route-enter 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-transition,
+  .animate-marquee,
+  .pulse-dot {
+    animation: none;
+  }
+}

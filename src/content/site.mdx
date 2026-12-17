@@ -1,0 +1,50 @@
+{/* Global site copy: header, footer, and page metadata (browser tab title + SEO). */}
+
+export const content = {
+  logoAlt: "Camber",
+  headerCta: "Book a call",
+  // Header navigation links. `href` points to a page or an on-page anchor (#...).
+  nav: [
+    { label: "For Publishers", href: "/#publishers" },
+    { label: "Services", href: "/#features" },
+    { label: "Why Camber", href: "/#why" },
+  ],
+  footer: {
+    tagline: "Sustainable growth for publishers who play the long game.",
+    columns: [
+      {
+        heading: "Platform",
+        links: [
+          { label: "For Publishers", href: "/#publishers" },
+          { label: "Services", href: "/#features" },
+          { label: "Why Camber", href: "/#why" },
+        ],
+      },
+      {
+        heading: "Company",
+        links: [
+          { label: "Strategy Call", href: "/#contact" },
+          { label: "Contact", href: "/#contact" },
+        ],
+      },
+      {
+        heading: "Legal",
+        links: [
+          { label: "Privacy Policy", href: "/privacy" },
+          { label: "Terms of Service", href: "/terms" },
+        ],
+      },
+    ],
+    // Shown after "© {year} " in the footer bottom bar.
+    copyrightSuffix: "Camber Media. All rights reserved.",
+    note: "Publisher Growth Infrastructure",
+  },
+  // Used for the browser tab title and search-engine / social previews.
+  metadata: {
+    title: "Camber Media | Growth infrastructure for premium publishers",
+    description:
+      "Camber helps premium publishers scale audience, impressions, and revenue through compliant paid acquisition, monetization strategy, and long-term quality signals.",
+    ogTitle: "Camber Media",
+    ogDescription: "Growth infrastructure for premium publishers.",
+  },
+};
