@@ -3,6 +3,9 @@ import { siteUrl } from "@/lib/site";
 
 // Only public routes are listed. The brand-identity route is intentionally
 // omitted so crawlers cannot discover it through the sitemap.
+// Built once at build time (required for the static export in next.config.ts).
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
